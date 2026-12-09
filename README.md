@@ -7,3 +7,10 @@
 5. The Catalog Product survived because the database used persistent storage through a Docker volume. An in-memory H2 database would lose its data when the application stops because the data is stored temporarily in memory.
 
 ![img.png](img.png)
+
+# CICD Lab 8 catalog services
+![img_1.png](img_1.png)
+
+![img_2.png](img_2.png)
+
+![img_3.png](img_3.png)
