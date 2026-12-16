@@ -1,6 +1,5 @@
-package com.example.lab1;
+package com.example.lab1.controller;
 
-import com.example.lab1.controller.ProductController;
 import com.example.lab1.dto.CreateProductRequest;
 import com.example.lab1.model.Category;
 import com.example.lab1.model.Products;
