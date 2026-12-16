@@ -1,3 +1,18 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # CICD-1 Lab 7 catalog service
 
 1. Maven package must run before docker build becuas eit creates the JAR file that Docker needs to copy into the Docker image.
