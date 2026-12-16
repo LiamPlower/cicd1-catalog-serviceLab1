@@ -1,3 +1,45 @@
+# CICD-1 Lab 9 catalog service
+Mockito and MockMVC 
+
+# Running Tests
+In IntelliJ, run ProductServiceTest and ProductControllerTest using the green icon beside each class name.
+To run the full suite, open the Maven tool window and run Lifecycle > test, or run ./mvnw test (mvnw.cmd test on Windows).
+The two new test classes do not need a running server or H2. 
+The existing Lab1ApplicationTests starts the full application and uses the H2 file database, so stop any running Catalog instance first.
+
+# Questions 
+1. What is the difference between @Mock and @MockitoBean?
+@Mock is plain Mockito. It creates a mock object for a unit test with no Spring context.
+@MockitoBean puts a Mockito mock into the Spring test context, replacing the real bean, so the controller is given the mock.
+
+2. Why does ProductServiceTest mock two repositories?
+ProductService takes both ProductRepository and CategoryRepository in its constructor.
+Creating a product looks up the category in one and saves the product with the other.
+
+3. Why would an HTTP 200 assertion alone be insufficient for the minimum-price endpoint?
+It only shows the request succeeded.
+The body could be empty or wrong, so the test also checks the JSON and verifies the service was called with the right price.
+
+4. Why does the unknown-category test verify that save() is never called?
+An exception alone does not prove nothing was saved. The check confirms that an invalid request is rejected before any product reaches the repository.
+
+5. Would these tests detect an incorrect JPQL JOIN in ProductRepository? What type of test would be needed?
+No. The repository is mocked, or the whole service is, so the query never runs.
+A JPA integration test such as @DataJpaTest, with real data in H2, would be needed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # CICD-1 Lab 7 catalog service
 
 1. Maven package must run before docker build becuas eit creates the JAR file that Docker needs to copy into the Docker image.
